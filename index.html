@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>All Thingz Electric Front Desk Demo</title>
+<meta name="description" content="Try the All Thingz Electric AI front desk by chat or by voice. A ProofPilot demo.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  // ATE brand colors from the client bundle (accent yellow #FFD338 on black ink)
+  tailwind.config = { theme: { extend: {
+    colors: { volt: "#FFD338", ink: "#000000", line: "#EAEAEA" },
+    fontFamily: { sans: ["Poppins", "system-ui", "sans-serif"] }
+  } } };
+</script>
+<style>
+  body { background:#ffffff; }
+  /* Thin yellow bar under the header, same accent the ATE site uses */
+  .volt-rule { height:4px; background:#FFD338; }
+</style>
+</head>
+<body class="font-sans text-ink antialiased">
+
+<header class="bg-ink">
+  <div class="max-w-3xl mx-auto px-4 py-4 flex items-center justify-between gap-3">
+    <img src="ate-logo.webp" alt="All Thingz Electric logo" width="600" height="161" class="h-10 w-auto bg-white rounded px-2 py-1">
+    <a href="tel:9497992034" class="text-volt text-sm font-semibold whitespace-nowrap">(949) 799-2034</a>
+  </div>
+  <div class="volt-rule"></div>
+</header>
+
+<main class="max-w-3xl mx-auto px-4 pt-8 pb-28">
+  <p class="inline-block text-xs font-semibold uppercase tracking-wider bg-volt px-3 py-1 rounded-full">Chat bot demo for Anthony</p>
+  <h1 class="mt-4 text-3xl sm:text-4xl font-bold leading-tight">Try your new front desk the way a customer would</h1>
+  <p class="mt-4 text-base text-black/70 leading-relaxed">
+    This chat bot answers for All Thingz Electric any time of day, including after 6pm when nobody's in the office.
+    It asks the questions you'd ask, checks the ZIP, quotes the $79 diagnostic and nothing else, and books the visit or a callback.
+  </p>
+
+  <section class="mt-8 grid gap-4 sm:grid-cols-2" aria-label="Two ways to try it">
+    <div class="border border-line rounded-xl p-5">
+      <h2 class="text-lg font-semibold">Type to it</h2>
+      <p class="mt-2 text-sm text-black/70">This is what a visitor on your website or an Instagram DM would get.</p>
+      <button id="open-chat" class="mt-4 w-full bg-volt text-ink font-semibold py-3 rounded-lg">Open the chat</button>
+      <a href="instagram.html" class="mt-3 block text-center text-sm font-medium underline">How it would work on your Instagram DMs</a>
+    </div>
+    <div class="border border-line rounded-xl p-5">
+      <h2 class="text-lg font-semibold">Talk to it</h2>
+      <p class="mt-2 text-sm text-black/70">This is what a caller would hear. Your browser will ask to use your microphone.</p>
+      <a href="call.html" class="mt-4 block text-center w-full bg-ink text-volt font-semibold py-3 rounded-lg">Start a voice call</a>
+    </div>
+  </section>
+
+  <section class="mt-10">
+    <h2 class="text-xl font-semibold">Things to try</h2>
+    <ol class="mt-3 space-y-3 text-base">
+      <li class="border-l-4 border-volt pl-3">"It's 11pm and there's a burning smell coming from my panel."</li>
+      <li class="border-l-4 border-volt pl-3">"My kitchen breaker keeps tripping. Should I keep resetting it?"</li>
+      <li class="border-l-4 border-volt pl-3">"How much to just come out and look at something?" Then ask if the $79 comes off the bill.</li>
+      <li class="border-l-4 border-volt pl-3">"I need a quote on a Tesla charger. Can you give me a ballpark?"</li>
+      <li class="border-l-4 border-volt pl-3">Give it a ZIP outside South OC, like 92507.</li>
+    </ol>
+  </section>
+
+  <p class="mt-10 text-sm text-black/60 leading-relaxed">
+    This is a test setup ProofPilot built. Nothing you type or say here reaches a real customer or a real phone.
+    Use made-up names and numbers if you like.
+  </p>
+</main>
+
+<!-- GHL live chat widget "Demo All Thingz Website Chat" (Conversation AI 6ZFo9y1rHf9WdTk4DSKZ) in the ProofPilot TEST sub-account -->
+<script src="https://widgets.leadconnectorhq.com/loader.js"
+  data-resources-url="https://widgets.leadconnectorhq.com/chat-widget/loader.js"
+  data-widget-id="6b0f957aaa0cba858abf82a7"></script>
+<script>
+  // The "Open the chat" button opens the GHL chat bubble. If the widget API isn't ready yet,
+  // it points the visitor to the bubble in the corner instead.
+  document.getElementById("open-chat").addEventListener("click", function () {
+    try {
+      if (window.leadConnector && window.leadConnector.chatWidget) { window.leadConnector.chatWidget.openWidget(); return; }
+    } catch (e) {}
+    this.textContent = "Tap the chat bubble in the corner";
+  });
+</script>
+</body>
+</html>

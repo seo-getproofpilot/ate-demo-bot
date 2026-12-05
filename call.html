@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>All Thingz Electric Voice Demo</title>
+<meta name="description" content="Talk to the All Thingz Electric AI front desk out loud. A ProofPilot demo.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = { theme: { extend: {
+    colors: { volt: "#FFD338", ink: "#000000", line: "#EAEAEA" },
+    fontFamily: { sans: ["Poppins", "system-ui", "sans-serif"] }
+  } } };
+</script>
+<style>
+  body { background:#ffffff; }
+  .volt-rule { height:4px; background:#FFD338; }
+</style>
+</head>
+<body class="font-sans text-ink antialiased">
+
+<header class="bg-ink">
+  <div class="max-w-3xl mx-auto px-4 py-4 flex items-center justify-between gap-3">
+    <a href="index.html"><img src="ate-logo.webp" alt="All Thingz Electric logo" width="600" height="161" class="h-10 w-auto bg-white rounded px-2 py-1"></a>
+    <a href="index.html" class="text-volt text-sm font-semibold">Back to chat</a>
+  </div>
+  <div class="volt-rule"></div>
+</header>
+
+<main class="max-w-3xl mx-auto px-4 pt-8 pb-28">
+  <p class="inline-block text-xs font-semibold uppercase tracking-wider bg-volt px-3 py-1 rounded-full">Voice demo</p>
+  <h1 class="mt-4 text-3xl font-bold leading-tight">Call the front desk from this page</h1>
+  <ol class="mt-6 space-y-3 text-base">
+    <li class="border-l-4 border-volt pl-3">Tap the round button in the bottom corner, then tap "Call us here."</li>
+    <li class="border-l-4 border-volt pl-3">Allow the microphone when your browser asks.</li>
+    <li class="border-l-4 border-volt pl-3">It answers like your phone would. Talk to it like a homeowner.</li>
+  </ol>
+  <p class="mt-8 text-sm text-black/60 leading-relaxed">
+    On your real line, "Can I talk to a real person?" would ring Reed. On this web demo it takes a message for Reed instead,
+    because a web call can't be passed to a phone. Nothing here reaches a real customer or a real phone.
+  </p>
+</main>
+
+<!-- GHL Voice AI widget "Demo All Thingz Web Call" (agent 6b105bc27f8a672f1a30c8c0, no transfer) in the ProofPilot TEST sub-account -->
+<script src="https://widgets.leadconnectorhq.com/loader.js"
+  data-resources-url="https://widgets.leadconnectorhq.com/chat-widget/loader.js"
+  data-widget-id="6b105b85d277bbcbc7484416"></script>
+</body>
+</html>
